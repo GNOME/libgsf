@@ -22,6 +22,7 @@
 #include <gsf-config.h>
 #include <gsf/gsf-input-http.h>
 #include <gsf/gsf.h>
+#include <glib/gi18n-lib.h>
 
 #ifdef HAVE_XMLNANOHTTPOPEN
 // It's going away, so make it conditional
@@ -270,8 +271,11 @@ make_local_copy (gpointer *ctx)
  * Returns: an open HTTP connection, ready for reading.
  **/
 GsfInput *
-gsf_input_http_new (gchar const * url, GError **error G_GNUC_UNUSED)
+gsf_input_http_new (gchar const * url, GError **error)
 {
+	if (error)
+		*error = NULL;
+
 #ifdef HAVE_XMLNANOHTTPOPEN
         GObject *obj;
 	GsfInput *input;
@@ -281,8 +285,12 @@ gsf_input_http_new (gchar const * url, GError **error G_GNUC_UNUSED)
         g_return_val_if_fail(url != NULL, NULL);
 
         ctx = xmlNanoHTTPOpen (url, &content_type);
-        if (!ctx)               /* no meaningful errors provided by nanohttp */
+        if (!ctx) {
+                /* nanohttp provides no meaningful error details.  */
+                g_set_error (error, gsf_input_error_id (), 0,
+                             _("Failed to open %s"), url);
                 return NULL;
+        }
 
 	/* always make a local copy
 	 see https://bugzilla.gnome.org/show_bug.cgi?id=724970 */
@@ -311,6 +319,8 @@ gsf_input_http_new (gchar const * url, GError **error G_GNUC_UNUSED)
         return GSF_INPUT (obj);
 #else
         g_return_val_if_fail(url != NULL, NULL);
+	g_set_error (error, gsf_input_error_id (), 0,
+		     _("HTTP support is not compiled in"));
 	return NULL;
 #endif
 }
