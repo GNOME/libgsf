@@ -140,6 +140,13 @@ gsf_vba_inflate (GsfInput *input, gsf_off_t offset, int *size, gboolean add_null
 
 	if (add_null_terminator)
 		g_byte_array_append (res, CC2U (""), 1);
+
+	/* @size is an int: refuse results it cannot represent, otherwise
+	 * callers compute end = data + size with a negative size.  */
+	if (res->len > G_MAXINT) {
+		g_byte_array_free (res, TRUE);
+		return NULL;
+	}
 	*size = res->len;
 
 	return g_byte_array_free (res, FALSE);
