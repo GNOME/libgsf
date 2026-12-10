@@ -1,5 +1,11 @@
 libgsf 1.14.62
 
+Morten:
+	* Introspection fixes.
+
+Ugur Celik:
+	* Fix msvba problem [#56]
+
 --------------------------------------------------------------------------
 libgsf 1.14.61
 

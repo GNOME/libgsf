@@ -63,7 +63,7 @@ typedef GsfInfileClass GsfInfileMSVBAClass;
  * 
  * Decompresses VBA stream.
  * 
- * Return value: A pointer to guint8 array
+ * Return value: (transfer full) (nullable): A pointer to guint8 array
  **/
 guint8 *
 gsf_vba_inflate (GsfInput *input, gsf_off_t offset, int *size, gboolean add_null_terminator)
