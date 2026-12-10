@@ -226,7 +226,7 @@ GSF_CLASS (GsfStructuredBlob, gsf_structured_blob,
  * Create a tree of binary blobs with unknown content from a #GsfInput or
  * #GsfInfile and store it in a newly created #GsfStructuredBlob.
  *
- * Returns: (transfer full): a new #GsfStructuredBlob object which the caller is responsible for.
+ * Returns: (transfer full): a new #GsfStructuredBlob object.
  **/
 GsfStructuredBlob *
 gsf_structured_blob_read (GsfInput *input)

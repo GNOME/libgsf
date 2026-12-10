@@ -32,6 +32,11 @@ G_BEGIN_DECLS
 #define GSF_INPUT_GIO(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_INPUT_GIO_TYPE, GsfInputGio))
 #define GSF_IS_INPUT_GIO(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_INPUT_GIO_TYPE))
 
+/**
+ * GsfInputGio:
+ *
+ * Class representing an input stream backed by GIO.
+ */
 typedef struct _GsfInputGio GsfInputGio;
 
 GType     gsf_input_gio_get_type (void);

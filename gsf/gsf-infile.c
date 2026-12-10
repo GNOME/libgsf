@@ -63,7 +63,7 @@ gsf_infile_name_by_index (GsfInfile *infile, int i)
  * @i: target index
  *
  * TODO : For 2.0 api will change to include a #GError.
- * Returns: (transfer full): a newly created child which must be unrefed.
+ * Returns: (transfer full) (nullable): a newly created child.
  **/
 GsfInput *
 gsf_infile_child_by_index (GsfInfile *infile, int i)
@@ -97,8 +97,7 @@ gsf_infile_child_by_index (GsfInfile *infile, int i)
  *
  * TODO : For 2.0 api will change to include a #GError.
  *
- * Returns: (transfer full): a newly created child which must be
- * unrefed.
+ * Returns: (transfer full) (nullable): a newly created child.
  **/
 GsfInput *
 gsf_infile_child_by_name (GsfInfile *infile, char const *name)
@@ -130,7 +129,7 @@ gsf_infile_child_by_name (GsfInfile *infile, char const *name)
  * Apart from the way arguments are specified, this is the same as
  * gsf_infile_child_by_aname.  Please see the documentation there.
  *
- * Returns: (transfer full): a newly created child which must be unrefed.
+ * Returns: (transfer full) (nullable): a newly created child.
  **/
 GsfInput *
 gsf_infile_child_by_vname (GsfInfile *infile,  ...)
@@ -154,7 +153,7 @@ gsf_infile_child_by_vname (GsfInfile *infile,  ...)
  * Please see the documentation there.
  * New in 1.14.9.
  *
- * Returns: (transfer full): a newly created child which must be unrefed.
+ * Returns: (transfer full) (nullable): a newly created child.
  **/
 GsfInput *
 gsf_infile_child_by_vaname (GsfInfile *infile, va_list names)
@@ -208,7 +207,7 @@ gsf_infile_child_by_vaname (GsfInfile *infile, va_list names)
  *
  * New in 1.14.9.
  *
- * Returns: (transfer full): a newly created child which must be unrefed.
+ * Returns: (transfer full) (nullable): a newly created child.
  **/
 GsfInput *
 gsf_infile_child_by_aname (GsfInfile *infile, char const *names[])

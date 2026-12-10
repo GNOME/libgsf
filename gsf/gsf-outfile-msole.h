@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfOutfileMSOle:
+ *
+ * Class representing the root directory of an MS OLE file being written.
+ */
 typedef struct _GsfOutfileMSOle GsfOutfileMSOle;
 
 #define GSF_OUTFILE_MSOLE_TYPE	(gsf_outfile_msole_get_type ())

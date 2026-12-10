@@ -27,8 +27,28 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfOpenPkgRel:
+ *
+ * An opaque relationship between an open package and one of its parts.
+ */
 typedef struct _GsfOpenPkgRel	GsfOpenPkgRel;
+
+/**
+ * GsfOpenPkgRels:
+ *
+ * An opaque collection of #GsfOpenPkgRel.
+ */
 typedef struct _GsfOpenPkgRels	GsfOpenPkgRels;
+
+/**
+ * GsfOpenPkgIter:
+ * @opkg: #GsfInput
+ * @rel: the current #GsfOpenPkgRel
+ * @user_data: user data passed to gsf_open_pkg_foreach_rel
+ *
+ * Callback used by gsf_open_pkg_foreach_rel for each relationship.
+ */
 typedef void   (*GsfOpenPkgIter)(GsfInput *opkg,
 				 GsfOpenPkgRel const *rel,
 				 gpointer    user_data);
@@ -61,6 +81,11 @@ G_DEPRECATED_FOR (gsf_open_pkg_open_rel_by_id)
 GsfInput      *gsf_open_pkg_get_rel_by_id      (GsfInput *opkg, char const *id);
 #endif
 
+/**
+ * GsfOutfileOpenPkg:
+ *
+ * Class representing an OpenDocument package being written.
+ */
 typedef struct _GsfOutfileOpenPkg GsfOutfileOpenPkg;
 
 #define GSF_OUTFILE_OPEN_PKG_TYPE	(gsf_outfile_open_pkg_get_type ())

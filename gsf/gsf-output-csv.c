@@ -110,6 +110,16 @@ csv_decode (char const *p, char const *end, size_t *n)
 	return c;
 }
 
+/**
+ * gsf_output_csv_write_field:
+ * @csv: #GsfOutputCsv
+ * @field: the field to write
+ * @len: the length of @field, or (size_t)-1 to use strlen()
+ *
+ * Writes @field to @csv, adding quotes and separators as needed.
+ *
+ * Returns: %TRUE on success.
+ **/
 gboolean
 gsf_output_csv_write_field (GsfOutputCsv *csv, char const *field, size_t len)
 {
@@ -198,6 +208,14 @@ gsf_output_csv_write_field (GsfOutputCsv *csv, char const *field, size_t len)
 
 /* ------------------------------------------------------------------------- */
 
+/**
+ * gsf_output_csv_write_eol:
+ * @csv: #GsfOutputCsv
+ *
+ * Writes the end-of-line marker to @csv and starts a new line.
+ *
+ * Returns: %TRUE on success.
+ **/
 gboolean
 gsf_output_csv_write_eol (GsfOutputCsv *csv)
 {

@@ -52,7 +52,7 @@ struct _GsfInputMemory {
 typedef GsfInputClass GsfInputMemoryClass;
 
 /**
- * gsf_input_memory_new:
+ * gsf_input_memory_new: (skip)
  * @buf: (array length=length): The input bytes.  When
  *   @needs_free is %TRUE the input takes ownership of the buffer (which
  *   must have been allocated with g_malloc or equivalent) and frees it

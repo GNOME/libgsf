@@ -37,8 +37,11 @@ typedef struct {
 static GObjectClass *parent_class;
 
 /**
- * gsf_shared_memory_new:
- * @buf: (transfer none): The memory area to share.
+ * gsf_shared_memory_new: (skip)
+ * @buf: The memory area to share.  When @needs_free is %TRUE the new object
+ *   takes ownership of the buffer and frees it when finalized; otherwise the
+ *   caller remains responsible for it.  Ownership is conditional on
+ *   @needs_free, which introspection cannot model.
  * @size: The size of @buf.
  * @needs_free: Whether @buf should be freed with g_free when the object is finalized.
  *
@@ -56,8 +59,11 @@ gsf_shared_memory_new (void *buf, gsf_off_t size, gboolean needs_free)
 }
 
 /**
- * gsf_shared_memory_mmapped_new:
- * @buf: (transfer none): The mmapped memory area to share.
+ * gsf_shared_memory_mmapped_new: (skip)
+ * @buf: The mmapped memory area to share.  When this function succeeds, the
+ *   new object takes over the mapping and unmaps it when finalized; on
+ *   failure the caller remains responsible for it.  Ownership is conditional,
+ *   which introspection cannot model.
  * @size: The size of @buf.
  *
  * Returns: (transfer full) (nullable): a new #GsfSharedMemory object.

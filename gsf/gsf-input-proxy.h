@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_INPUT_PROXY(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_INPUT_PROXY_TYPE, GsfInputProxy))
 #define GSF_IS_INPUT_PROXY(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_INPUT_PROXY_TYPE))
 
+/**
+ * GsfInputProxy:
+ *
+ * Class representing a section of another input stream.
+ */
 typedef struct _GsfInputProxy GsfInputProxy;
 
 GType gsf_input_proxy_get_type      (void);

@@ -1218,6 +1218,16 @@ gsf_outfile_zip_new (GsfOutput *sink, GError **err)
 					   NULL);
 }
 
+/**
+ * gsf_outfile_zip_set_compression_method:
+ * @zip: #GsfOutfileZip
+ * @method: the compression method to use
+ *
+ * This function is deprecated and has no effect; the compression method is
+ * chosen automatically.  It always returns %TRUE.
+ *
+ * Returns: %TRUE.
+ **/
 /* deprecated has no effect */
 gboolean
 gsf_outfile_zip_set_compression_method (G_GNUC_UNUSED GsfOutfileZip *zip,

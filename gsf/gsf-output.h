@@ -27,6 +27,15 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfOutputClass:
+ * @Close: closes the stream.
+ * @Seek: moves the current position within the output.
+ * @Write: writes @num_bytes of @data.
+ * @Vprintf: formats and writes printf-style output.
+ *
+ * Class structure for #GsfOutput.
+ */
 typedef struct {
 	GObjectClass g_object_class;
 

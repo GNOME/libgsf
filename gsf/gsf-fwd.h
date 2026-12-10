@@ -111,10 +111,27 @@ typedef struct _GsfXMLIn		GsfXMLIn;
 typedef struct _GsfXMLInDoc		GsfXMLInDoc;
 typedef struct _GsfXMLInNode		GsfXMLInNode;
 typedef struct _GsfXMLInNS		GsfXMLInNS;
+
+/**
+ * GsfXMLBlob:
+ *
+ * An opaque blob of XML content.
+ */
 typedef struct _GsfXMLBlob		GsfXMLBlob;
+
+/**
+ * GsfXMLOut:
+ *
+ * Class representing an XML output stream.
+ */
 typedef struct _GsfXMLOut		GsfXMLOut;
 typedef struct _GsfXMLOutClass		GsfXMLOutClass;
 
+/**
+ * GsfBlob:
+ *
+ * Class representing a reference-counted blob of data.
+ */
 typedef struct _GsfBlob GsfBlob;
 
 G_END_DECLS

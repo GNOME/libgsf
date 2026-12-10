@@ -56,11 +56,10 @@ enum {
 
 /**
  * gsf_output_iconv_new:
- * @sink: (transfer none): The underlying data source.
+ * @sink: (transfer none): The underlying data sink.  The new output adds a
+ *   reference to it.
  * @dst: (nullable): The target character set.  %NULL for "UTF-8"
  * @src: (nullable): The source character set.  %NULL for "UTF-8"
- *
- * Adds a reference to @sink.
  *
  * Returns: (transfer full) (nullable): a new GsfOutput object.
  **/

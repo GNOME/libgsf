@@ -27,6 +27,23 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfZipCompressionMethod:
+ * @GSF_ZIP_STORED: no compression (supported for export)
+ * @GSF_ZIP_SHRUNK: shrunk
+ * @GSF_ZIP_REDUCEDx1: reduced with compression factor 1
+ * @GSF_ZIP_REDUCEDx2: reduced with compression factor 2
+ * @GSF_ZIP_REDUCEDx3: reduced with compression factor 3
+ * @GSF_ZIP_REDUCEDx4: reduced with compression factor 4
+ * @GSF_ZIP_IMPLODED: imploded
+ * @GSF_ZIP_TOKENIZED: tokenized
+ * @GSF_ZIP_DEFLATED: deflate compression (supported for export)
+ * @GSF_ZIP_DEFLATED_BETTER: deflate compression, better
+ * @GSF_ZIP_IMPLODED_BETTER: imploded, better
+ *
+ * The compression method used for a member of a Zip file.  Only the methods
+ * marked as supported for export can be written.
+ */
 typedef enum {
 	GSF_ZIP_STORED =          0,		/* supported for export */
 	GSF_ZIP_SHRUNK =          1,
@@ -41,6 +58,11 @@ typedef enum {
 	GSF_ZIP_IMPLODED_BETTER = 10
 } GsfZipCompressionMethod;
 
+/**
+ * GsfOutfileZip:
+ *
+ * Class representing the root directory of a Zip file being written.
+ */
 typedef struct _GsfOutfileZip GsfOutfileZip;
 
 #define GSF_OUTFILE_ZIP_TYPE	(gsf_outfile_zip_get_type ())

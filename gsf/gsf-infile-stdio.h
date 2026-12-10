@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfInfileStdio:
+ *
+ * Class representing a directory on the local file system.
+ */
 typedef struct _GsfInfileStdio GsfInfileStdio;
 
 #define GSF_INFILE_STDIO_TYPE        (gsf_infile_stdio_get_type ())

@@ -39,6 +39,14 @@ typedef GObjectClass  GsfDocPropVectorClass;
 
 static GObjectClass *parent_class;
 
+/**
+ * gsf_value_get_docprop_varray:
+ * @value: A GValue of type #GsfDocPropVector.
+ *
+ * Returns: (transfer none) (nullable): A #GValueArray of #GValue
+ *
+ * Deprecated: Use gsf_value_get_docprop_array
+ **/
 GValueArray *
 gsf_value_get_docprop_varray (GValue const *value)
 {
@@ -51,7 +59,6 @@ gsf_value_get_docprop_varray (GValue const *value)
  * @value: A GValue of type #GsfDocPropVector.
  *
  * This function returns the array of values inside #GsfDocPropVector.
- * No additional references are created.
  *
  * Returns: (transfer none) (element-type GValue) (nullable): A #GArray
  * of #GValue
@@ -68,7 +75,6 @@ gsf_value_get_docprop_array (GValue const *value)
  * @value: A GValue of type #GsfDocPropVector.
  *
  * This function returns a pointer to the GsfDocPropVector structure in @value.
- * No additional references are created.
  *
  * Returns: (transfer none): A pointer to the #GsfDocPropVector structure in @value
  **/
@@ -111,7 +117,6 @@ G_GNUC_END_IGNORE_DEPRECATIONS
  * @vector: The #GsfDocPropVector from which GValues will be extracted.
  *
  * This function returns a string which represents all the GValues in @vector.
- * The caller is responsible for freeing the result.
  *
  * Returns: (transfer full): a string of comma-separated values
  **/
@@ -181,7 +186,7 @@ GSF_CLASS (GsfDocPropVector, gsf_docprop_vector,
  *
  * This function creates a new gsf_docprop_vector object.
  *
- * Returns: GsfDocPropVector*
+ * Returns: (transfer full): a new #GsfDocPropVector
  **/
 GsfDocPropVector*
 gsf_docprop_vector_new (void)

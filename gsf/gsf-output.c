@@ -693,6 +693,12 @@ gsf_output_set_modtime (GsfOutput *output, GDateTime *modtime)
 }
 
 
+/**
+ * gsf_output_error_id:
+ *
+ * Returns: the #GQuark used to identify libgsf output errors in #GError
+ * structures.
+ **/
 GQuark
 gsf_output_error_id (void)
 {

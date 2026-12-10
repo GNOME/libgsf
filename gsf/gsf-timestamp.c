@@ -49,6 +49,13 @@ gsf_timestamp_get_type (void)
 	return our_type;
 }
 
+/**
+ * gsf_timestamp_new:
+ *
+ * Creates a new #GsfTimestamp, initialized to an invalid point in time.
+ *
+ * Returns: (transfer full): a new #GsfTimestamp.
+ **/
 GsfTimestamp *
 gsf_timestamp_new (void)
 {
@@ -65,7 +72,7 @@ gsf_timestamp_new (void)
  *
  * Copies a timestamp.
  *
- * Returns: a separate copy of @stamp.
+ * Returns: (transfer full): a separate copy of @stamp.
  */
 GsfTimestamp *
 gsf_timestamp_copy (GsfTimestamp const *stamp)
@@ -77,7 +84,7 @@ gsf_timestamp_copy (GsfTimestamp const *stamp)
 
 /**
  * gsf_timestamp_free:
- * @stamp: timestamp to be freed
+ * @stamp: (transfer full): timestamp to be freed
  *
  * Releases the memory in use for @stamp (if any).
  **/
@@ -157,8 +164,8 @@ gsf_timestamp_parse (char const *spec, GsfTimestamp *stamp)
  *
  * Produce a string representation (ISO 8601 format) of @stamp.
  *
- * Returns: a string representation of @stamp. When @stamp is invalid, the
- * representation is "&lt;invalid&gt;".
+ * Returns: (transfer full): a string representation of @stamp.  When @stamp
+ * is invalid, the representation is "&lt;invalid&gt;".
  */
 char *
 gsf_timestamp_as_string	(GsfTimestamp const *stamp)
@@ -182,6 +189,12 @@ gsf_timestamp_as_string	(GsfTimestamp const *stamp)
 	return iso8601_string;
 }
 
+/**
+ * gsf_timestamp_hash:
+ * @stamp: a timestamp
+ *
+ * Returns: a hash value for @stamp.
+ **/
 guint
 gsf_timestamp_hash (GsfTimestamp const *stamp)
 {
@@ -232,6 +245,13 @@ gsf_value_set_timestamp (GValue *value, GsfTimestamp const *stamp)
 	g_value_set_boxed (value, stamp);
 }
 
+/**
+ * gsf_timestamp_set_time:
+ * @stamp: #GsfTimestamp
+ * @t: seconds since the epoch
+ *
+ * Sets @stamp to the point in time @t seconds after the epoch.
+ **/
 void
 gsf_timestamp_set_time (GsfTimestamp *stamp, guint64 t)
 {

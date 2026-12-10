@@ -15,7 +15,18 @@ G_BEGIN_DECLS
 /* Deprecated old typo */
 #define GSF_TYPE_BLOB			(gsf_blob_get_type ())
 
+/**
+ * GsfBlobClass:
+ *
+ * Class structure for #GsfBlob.
+ */
 typedef struct _GsfBlobClass GsfBlobClass;
+
+/**
+ * GsfBlobPrivate:
+ *
+ * Opaque private data for #GsfBlob.
+ */
 typedef struct _GsfBlobPrivate GsfBlobPrivate;
 
 struct _GsfBlob {

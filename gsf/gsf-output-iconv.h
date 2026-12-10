@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfOutputIconvClass:
+ *
+ * Class structure for #GsfOutputIconv.
+ */
 typedef struct {
 	GsfOutputClass output_class;
 } GsfOutputIconvClass;
@@ -35,6 +40,11 @@ typedef struct {
 #define GSF_OUTPUT_ICONV(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_OUTPUT_ICONV_TYPE, GsfOutputIconv))
 #define GSF_IS_OUTPUT_ICONV(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_OUTPUT_ICONV_TYPE))
 
+/**
+ * GsfOutputIconv:
+ *
+ * Class representing an output stream converting between character sets.
+ */
 typedef struct _GsfOutputIconv GsfOutputIconv;
 
 GType gsf_output_iconv_get_type      (void);

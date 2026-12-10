@@ -26,6 +26,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfInfileTar:
+ *
+ * Class representing the root directory of a Tar file.
+ */
 typedef struct _GsfInfileTar GsfInfileTar;
 
 #define GSF_INFILE_TAR_TYPE        (gsf_infile_tar_get_type ())

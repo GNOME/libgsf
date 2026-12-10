@@ -103,8 +103,8 @@ gsf_doc_meta_data_lookup (GsfDocMetaData const *meta, char const *name)
  * @name: (transfer full): the id.
  * @value: (transfer full): #GValue
  *
- * Take ownership of @name and @value and insert a property into @meta.
- * If a property exists with @name, it is replaced (The link is lost)
+ * Insert a property into @meta.  If a property exists with @name, it is
+ * replaced (the link is lost).
  **/
 void
 gsf_doc_meta_data_insert (GsfDocMetaData *meta, char *name, GValue *value)
@@ -159,7 +159,7 @@ gsf_doc_meta_data_steal (GsfDocMetaData *meta, char const *name)
 /**
  * gsf_doc_meta_data_store:
  * @meta: #GsfDocMetaData
- * @prop: #GsfDocProp
+ * @prop: (transfer full): #GsfDocProp
  *
  **/
 void
@@ -347,7 +347,8 @@ gsf_doc_prop_get_name (GsfDocProp const *prop)
  * gsf_doc_prop_get_val:
  * @prop: the property
  *
- * Returns: the value of the property, the caller should not modify the result.
+ * Returns: (transfer none): the value of the property.  The caller must not
+ * modify it.
  **/
 GValue const *
 gsf_doc_prop_get_val (GsfDocProp const *prop)

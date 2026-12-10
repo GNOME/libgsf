@@ -40,6 +40,21 @@ int	       gsf_xmlDocFormatDump   (GsfOutput  *output,
 				       char const *encoding,
 				       gboolean    format);
 
+/**
+ * GsfXMLProbeFunc:
+ * @name: element name
+ * @prefix: namespace prefix
+ * @URI: namespace URI
+ * @nb_namespaces: number of namespace declarations
+ * @namespaces: array of namespace declarations
+ * @nb_attributes: number of attributes
+ * @nb_defaulted: number of defaulted attributes
+ * @attributes: array of attributes
+ *
+ * Callback used by gsf_xml_probe to inspect the top-level element.
+ *
+ * Returns: %TRUE if the element is the one being looked for.
+ */
 typedef gboolean (*GsfXMLProbeFunc) (const xmlChar *name,
 				     const xmlChar *prefix,
 				     const xmlChar *URI,
@@ -70,8 +85,27 @@ typedef enum {
 	GSF_XML_SHARED_CONTENT,
 	GSF_XML_2ND                 /* Second definition */
 } GsfXMLContent;
+
+/**
+ * GsfXMLInUnknownFunc:
+ * @xin: the parser state
+ * @elem: the element name
+ * @attrs: %NULL-terminated array of attribute name/value pairs
+ *
+ * Callback used when no node matches an element.
+ *
+ * Returns: %TRUE if the element was handled.
+ */
 typedef gboolean (*GsfXMLInUnknownFunc) (GsfXMLIn *xin,
 					 xmlChar const *elem, xmlChar const **attrs);
+
+/**
+ * GsfXMLInExtDtor:
+ * @xin: the parser state
+ * @old_state: the user state being discarded
+ *
+ * Callback used to release a user state pushed with gsf_xml_in_push_state.
+ */
 typedef void     (*GsfXMLInExtDtor)     (GsfXMLIn *xin, gpointer old_state);
 
 struct _GsfXMLIn {
@@ -154,6 +188,11 @@ GType	     gsf_xml_in_ns_get_type (void);
 /****************************************************************************/
 /* Simplified GSF based xml export (does not use libxml) */
 
+/**
+ * GsfXMLOutClass:
+ *
+ * Class structure for #GsfXMLOut.
+ */
 struct _GsfXMLOutClass {
 	GObjectClass  base;
 

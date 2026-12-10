@@ -32,6 +32,15 @@ struct _GsfInfile {
 	GsfInput parent;
 };
 
+/**
+ * GsfInfileClass:
+ * @num_children: returns the number of children of the infile.
+ * @name_by_index: returns the name of the @i-th child.
+ * @child_by_index: opens the @i-th child.
+ * @child_by_name: opens the named child.
+ *
+ * Class structure for #GsfInfile.
+ */
 typedef struct {
 	GsfInputClass input_class;
 	int	    (*num_children)   (GsfInfile *infile);

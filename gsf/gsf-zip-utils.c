@@ -84,7 +84,7 @@ gsf_zip_dirent_get_type (void)
  *
  * Since: 1.14.24
  *
- * Returns: the newly created #GsfZipVDir.
+ * Returns: (transfer full): the newly created #GsfZipVDir.
  */
 GsfZipVDir *
 gsf_zip_vdir_new (char const *name, gboolean is_directory, GsfZipDirent *dirent)
@@ -105,7 +105,7 @@ gsf_zip_vdir_new (char const *name, gboolean is_directory, GsfZipDirent *dirent)
  * @dirent:
  *
  * Deprecated: 1.14.24
- * Returns: the newly created #GsfZipVDir.
+ * Returns: (transfer full): the newly created #GsfZipVDir.
  */
 GsfZipVDir *
 gsf_vdir_new (char const *name, gboolean is_directory, GsfZipDirent *dirent)

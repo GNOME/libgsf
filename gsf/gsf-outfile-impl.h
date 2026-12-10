@@ -30,6 +30,12 @@ struct _GsfOutfile {
 	GsfOutput parent;
 };
 
+/**
+ * GsfOutfileClass:
+ * @new_child: creates and opens a new child.
+ *
+ * Class structure for #GsfOutfile.
+ */
 typedef struct {
 	GsfOutputClass output_class;
 	GsfOutput   *(*new_child) (GsfOutfile *outfile,

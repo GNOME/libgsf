@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 
 /****************************************************************************/
 
+/**
+ * GsfODFOutClass:
+ *
+ * Class structure for #GsfODFOut.
+ */
 typedef struct {
 	GsfXMLOutClass base;
 
@@ -42,6 +47,11 @@ typedef struct {
 	void (*_gsf_reserved4) (void);
 } GsfODFOutClass;
 
+/**
+ * GsfODFOut:
+ *
+ * Class representing an output stream for OpenDocument XML.
+ */
 typedef struct _GsfODFOut GsfODFOut;
 struct _GsfODFOut {
 	GsfXMLOut base;

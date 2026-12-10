@@ -567,7 +567,8 @@ gsf_doc_meta_data_read_from_odf (GsfDocMetaData *md, GsfInput *input)
  *
  * Deprecated: 1.14.24, use gsf_doc_meta_data_read_from_odf
  *
- * Returns: (transfer full): (out) (optional) (nullable): place to store a #GError if anything goes wrong if there is a problem.
+ * Returns: (transfer full) (nullable): a #GError if there was a problem,
+ * or %NULL on success.
  **/
 GError *
 gsf_opendoc_metadata_read (GsfInput *input, GsfDocMetaData *md)
@@ -958,6 +959,12 @@ gsf_odf_out_class_init (GsfODFOutClass *klass)
 				   G_PARAM_CONSTRUCT_ONLY));
 }
 
+/**
+ * gsf_odf_out_get_version:
+ * @oout: #GsfODFOut
+ *
+ * Returns: the ODF version as an integer, e.g. 100 for "1.0".
+ **/
 int
 gsf_odf_out_get_version (GsfODFOut *oout)
 {
@@ -965,6 +972,13 @@ gsf_odf_out_get_version (GsfODFOut *oout)
 	return oout->priv->odf_version;
 }
 
+/**
+ * gsf_odf_out_get_version_string:
+ * @oout: #GsfODFOut
+ *
+ * Returns: (transfer full): a newly allocated string version of the ODF
+ * version, e.g. "1.0".
+ **/
 char *
 gsf_odf_out_get_version_string (GsfODFOut *oout)
 {

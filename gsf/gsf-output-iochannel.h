@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_OUTPUT_IOCHANNEL(o)		(G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_OUTPUT_IOCHANNEL_TYPE, GsfOutputIOChannel))
 #define GSF_IS_OUTPUT_IOCHANNEL(o)	(G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_OUTPUT_IOCHANNEL_TYPE))
 
+/**
+ * GsfOutputIOChannel:
+ *
+ * Class representing an output stream backed by a #GIOChannel.
+ */
 typedef struct _GsfOutputIOChannel GsfOutputIOChannel;
 
 GType gsf_output_iochannel_get_type      (void);

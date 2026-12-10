@@ -195,7 +195,8 @@ gsf_input_http_get_property (GObject *object,
  * gsf_input_http_get_url:
  * @input: #GsfInputHTTP
  *
- * Returns: an allocated string containing the URL used for input.
+ * Returns: (transfer full) (nullable): an allocated string containing the URL
+ * used for input.
  **/
 gchar *
 gsf_input_http_get_url (GsfInputHTTP *input)
@@ -210,7 +211,8 @@ gsf_input_http_get_url (GsfInputHTTP *input)
  * gsf_input_http_get_content_type:
  * @input: #GsfInputHTTP
  *
- * Returns: an allocated string containing the Content-Type field of the HTTP response.
+ * Returns: (transfer full) (nullable): an allocated string containing the
+ * Content-Type field of the HTTP response.
  **/
 gchar *
 gsf_input_http_get_content_type (GsfInputHTTP *input)
@@ -266,9 +268,11 @@ make_local_copy (gpointer *ctx)
 /**
  * gsf_input_http_new:
  * @url: A string containing the URL to retrieve
- * @error: Holds any errors encountered when establishing the HTTP connection
+ * @error: (out) (optional) (nullable): Holds any errors encountered when
+ * establishing the HTTP connection
  *
- * Returns: an open HTTP connection, ready for reading.
+ * Returns: (transfer full) (nullable): an open HTTP connection, ready for
+ * reading.
  **/
 GsfInput *
 gsf_input_http_new (gchar const * url, GError **error)

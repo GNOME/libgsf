@@ -653,7 +653,7 @@ gsf_infile_msvba_get_modules (GsfInfileMSVBA const *vba_stream)
  * gsf_infile_msvba_steal_modules:
  * @vba_stream: #GsfInfile
  *
- * A collection of names and source code which the caller is responsible for destroying.
+ * A collection of names and source code.
  *
  * Returns: (transfer full) (element-type utf8 gpointer) (nullable): A
  * #GHashTable of names and source code (unknown encoding).

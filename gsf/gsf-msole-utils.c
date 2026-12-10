@@ -1934,8 +1934,8 @@ guess_codepage (WritePropState *state, gboolean user)
 
 /**
  * gsf_doc_meta_data_write_to_msole:
- * @out: #GsfOutput
  * @meta_data: #GsfDocMetaData
+ * @out: #GsfOutput
  * @doc_not_component: a kludge to differentiate DocumentSummary from Summary
  *
  * Since: 1.14.24
@@ -2278,7 +2278,7 @@ gsf_msole_language_for_lid (guint lid)
 }
 
 /**
- * gsf_msole_locale_to_lid:
+ * gsf_msole_codepage_to_lid:
  * @codepage: character code page.
  *
  * Convert the the codepage into an applicable LID
@@ -2732,7 +2732,7 @@ gsf_msole_iconv_open_for_export (void)
  *
  * Decompresses an LZ compressed stream.
  *
- * Return value: (transfer full): A GByteArray that the caller is responsible for freeing
+ * Return value: (transfer full): A GByteArray
  **/
 GByteArray *
 gsf_msole_inflate (GsfInput *input, gsf_off_t offset)
@@ -2824,6 +2824,12 @@ struct GsfMSOleSortingKey_ {
 	size_t len;
 };
 
+/**
+ * gsf_msole_sorting_key_new:
+ * @name: (nullable): the name of the sorting key
+ *
+ * Returns: (transfer full): a new #GsfMSOleSortingKey.
+ **/
 GsfMSOleSortingKey *
 gsf_msole_sorting_key_new (const char *name)
 {
@@ -2859,6 +2865,12 @@ gsf_msole_sorting_key_new (const char *name)
 	return res;
 }
 
+/**
+ * gsf_msole_sorting_key_free:
+ * @sk: (transfer full) (nullable): the sorting key to free
+ *
+ * Releases the memory used by @sk.
+ **/
 void
 gsf_msole_sorting_key_free (GsfMSOleSortingKey *sk)
 {
@@ -2892,6 +2904,16 @@ gsf_msole_sorting_key_get_type (void)
     return type;
 }
 
+/**
+ * gsf_msole_sorting_key_cmp:
+ * @a: a sorting key
+ * @b: another sorting key
+ *
+ * Compares @a and @b the way the MS OLE code orders property names.
+ *
+ * Returns: an integer less than, equal to, or greater than zero if @a is
+ * respectively less than, equal to, or greater than @b.
+ **/
 int
 gsf_msole_sorting_key_cmp (const GsfMSOleSortingKey *a,
 			   const GsfMSOleSortingKey *b)

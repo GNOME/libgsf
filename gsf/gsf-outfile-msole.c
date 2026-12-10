@@ -986,16 +986,15 @@ GSF_CLASS (GsfOutfileMSOle, gsf_outfile_msole,
 
 /**
  * gsf_outfile_msole_new_full:
- * @sink: a #GsfOutput to hold the OLE2 file.
+ * @sink: (transfer none): a #GsfOutput to hold the OLE2 file.  The
+ *   outfile adds a reference to it.
  * @bb_size: size of large blocks.
  * @sb_size: size of small blocks.
  *
  * Creates the root directory of an MS OLE file and manages the addition of
  * children.
  *
- * The outfile adds a reference to @sink.
- *
- * Returns: the new ole file handler.
+ * Returns: (transfer full): the new ole file handler.
  **/
 GsfOutfile *
 gsf_outfile_msole_new_full (GsfOutput *sink, guint bb_size, guint sb_size)

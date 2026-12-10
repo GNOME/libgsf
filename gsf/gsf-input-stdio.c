@@ -157,16 +157,17 @@ gsf_input_stdio_new (char const *filename, GError **err)
 }
 
 /**
- * gsf_input_stdio_new_FILE:
+ * gsf_input_stdio_new_FILE: (skip)
  * @filename: The filename corresponding to @file.
- * @file: (transfer full): an existing stdio <type>FILE</type> *
+ * @file: an existing stdio <type>FILE</type> *
  * @keep_open: Should @file be closed when the wrapper is closed
  *
  * Assumes ownership of @file when succeeding.  If @keep_open is true,
  * ownership reverts to caller when the #GsfInput is closed.
  *
- * Returns: a new #GsfInput wrapper for @file.  Note that if the file is not
- * 	seekable, this function will make a local copy of the entire file.
+ * Returns: (transfer full): a new #GsfInput wrapper for @file.  Note that if
+ * 	the file is not seekable, this function will make a local copy of the
+ * 	entire file.
  **/
 GsfInput *
 gsf_input_stdio_new_FILE (char const *filename, FILE *file, gboolean keep_open)

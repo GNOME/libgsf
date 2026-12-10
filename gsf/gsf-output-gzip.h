@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_OUTPUT_GZIP(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_OUTPUT_GZIP_TYPE, GsfOutputGZip))
 #define GSF_IS_OUTPUT_GZIP(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_OUTPUT_GZIP_TYPE))
 
+/**
+ * GsfOutputGZip:
+ *
+ * Class representing a gzip compressed output stream.
+ */
 typedef struct _GsfOutputGZip GsfOutputGZip;
 
 GType gsf_output_gzip_get_type      (void);

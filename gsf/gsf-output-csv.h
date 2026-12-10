@@ -45,6 +45,11 @@ GType gsf_output_csv_quoting_mode_get_type      (void);
 
 #define GSF_OUTPUT_CSV_QUOTING_MODE_TYPE (gsf_output_csv_quoting_mode_get_type ())
 
+/**
+ * GsfOutputCsv:
+ *
+ * Class representing an output stream that writes CSV files.
+ */
 typedef struct {
 	GsfOutput output;
 
@@ -75,6 +80,11 @@ gboolean gsf_output_csv_write_field (GsfOutputCsv *csv,
 				     size_t len);
 gboolean gsf_output_csv_write_eol (GsfOutputCsv *csv);
 
+/**
+ * GsfOutputCsvClass:
+ *
+ * Class structure for #GsfOutputCsv.
+ */
 typedef struct {
 	GsfOutputClass output_class;
 } GsfOutputCsvClass;

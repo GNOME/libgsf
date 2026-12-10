@@ -50,7 +50,7 @@ typedef struct {
  * @source: (transfer none): in some combination of ascii and utf8.  The
  *   new input adds a reference to it.
  *
- * Returns: (nullable): a new file
+ * Returns: (transfer full) (nullable): a new file
  **/
 GsfInput *
 gsf_input_textline_new (GsfInput *source)

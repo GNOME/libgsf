@@ -32,6 +32,11 @@ G_BEGIN_DECLS
 #define GSF_OUTPUT_GIO(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_OUTPUT_GIO_TYPE, GsfOutputGio))
 #define GSF_IS_OUTPUT_GIO(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_OUTPUT_GIO_TYPE))
 
+/**
+ * GsfOutputGio:
+ *
+ * Class representing an output stream backed by GIO.
+ */
 typedef struct _GsfOutputGio GsfOutputGio;
 
 GType      gsf_output_gio_get_type (void);

@@ -345,12 +345,11 @@ gsf_xml_parser_context_full (GsfInput *input, xmlSAXHandlerPtr sax, gpointer use
 
 /**
  * gsf_xml_parser_context: (skip)
- * @input: #GsfInput
+ * @input: (transfer none): #GsfInput
  *
  * Create a libxml2 pull style parser context wrapper around gsf input @input.
  * This signature will probably change to supply a SAX structure.
  *
- * <note>This adds a reference to @input.</note>
  * <note>A simple wrapper around a cleaner implementation that will fold in
  * when we add other api changes.  Its not worth bumping just for this.</note>
  *
@@ -579,6 +578,13 @@ gsf_xml_probe (GsfInput *input, GsfXMLProbeFunc func)
  * @has_content: whether the node has content
  * @check_children_for_ns: whether to check namespace for children
  * @share_children_with_parent: whether to share children with parent.
+ **/
+
+/**
+ * GsfXMLInDoc:
+ *
+ * An opaque description of an XML document structure used to parse
+ * documents with #GsfXMLIn.
  **/
 
 typedef struct {
@@ -1171,7 +1177,7 @@ gsf_xml_in_node_internal_free (GsfXMLInNodeInternal *node)
 
 /**
  * gsf_xml_in_doc_free:
- * @doc: A #GsfXMLInDoc
+ * @doc: (transfer full): A #GsfXMLInDoc
  *
  * Free up resources
  **/
@@ -1201,7 +1207,7 @@ gsf_xml_in_doc_free (GsfXMLInDoc *doc)
  * name spaces in the %NULL terminated array starting at @ns.  Prepare the
  * data structures necessary to validate a doument based on that description.
  *
- * Returns: (nullable): a #GsfXMLInDoc
+ * Returns: (transfer full) (nullable): a #GsfXMLInDoc
  **/
 GsfXMLInDoc *
 gsf_xml_in_doc_new (GsfXMLInNode const *nodes, GsfXMLInNS const *ns)
@@ -1691,11 +1697,12 @@ gsf_xml_out_class_init (GsfXMLOutClass *klass)
 
 /**
  * gsf_xml_out_new:
- * @output: #GsfOutput
+ * @output: (transfer none): #GsfOutput.  The new XML output adds a reference
+ *   to it.
  *
  * Create an XML output stream.
  *
- * Returns: #GsfXMLOut
+ * Returns: (transfer full): #GsfXMLOut
  */
 GsfXMLOut *
 gsf_xml_out_new (GsfOutput *output)

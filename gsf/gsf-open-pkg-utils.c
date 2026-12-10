@@ -217,7 +217,7 @@ gsf_open_pkg_get_rels (GsfInput *opkg)
  * @rel: #GsfOpenPkgRel
  * @err: (out) (optional) (nullable): place to store a #GError if anything goes wrong
  *
- * Returns: (transfer full) (nullable): a new #GsfInput which the called needs to unref, or %NULL and sets @err
+ * Returns: (transfer full) (nullable): a new #GsfInput, or %NULL and sets @err
  **/
 GsfInput *
 gsf_open_pkg_open_rel (GsfInput *opkg, GsfOpenPkgRel const *rel,
@@ -800,11 +800,12 @@ GSF_CLASS (GsfOutfileOpenPkg, gsf_outfile_open_pkg,
 
 /**
  * gsf_outfile_open_pkg_new:
- * @sink: #GsfOutfile
+ * @sink: (transfer none): #GsfOutfile.  The new outfile adds a reference to
+ *   it.
  *
  * Convenience routine to create a GsfOutfileOpenPkg inside @sink.
  *
- * Returns: a GsfOutfile that the caller is responsible for.
+ * Returns: (transfer full): a new #GsfOutfileOpenPkg.
  **/
 GsfOutfile *
 gsf_outfile_open_pkg_new (GsfOutfile *sink)
@@ -817,7 +818,7 @@ gsf_outfile_open_pkg_new (GsfOutfile *sink)
 /**
  * gsf_outfile_open_pkg_set_sink:
  * @open_pkg: #GsfOutfileOpenPkg
- * @sink: #GsfOutput
+ * @sink: (transfer none) (nullable): #GsfOutput to store the package into.
  *
  * Assigns a GsfOutput (@sink) to store the package into.
  **/
@@ -870,8 +871,7 @@ gsf_outfile_open_pkg_create_rel (GsfOutfileOpenPkg *parent,
  *
  * Create a relationship between @child and @parent of @type.
  *
- * Returns: (transfer none): the relID which the caller does not own
- * 	but will live as long as @parent.
+ * Returns: (transfer none): the relID.  It will live as long as @parent.
  **/
 char const *
 gsf_outfile_open_pkg_relate (GsfOutfileOpenPkg *child,
@@ -947,8 +947,7 @@ gsf_outfile_open_pkg_add_rel (GsfOutfile *dir,
  * Add an external relation to @parent.
  *
  * Returns: (transfer none): The id of the relation.  The string is
- * managed by the parent and should not be changed or freed by the
- * caller.
+ * managed by the parent.
  **/
 char const *
 gsf_outfile_open_pkg_add_extern_rel (GsfOutfileOpenPkg *parent,
@@ -959,6 +958,12 @@ gsf_outfile_open_pkg_add_extern_rel (GsfOutfileOpenPkg *parent,
 		g_strdup (target), content_type, TRUE);
 }
 
+/**
+ * gsf_open_pkg_error_id:
+ *
+ * Returns: the error code to use with #gsf_input_error_id when flagging a
+ * problem with an open package.
+ **/
 gint
 gsf_open_pkg_error_id (void)
 {

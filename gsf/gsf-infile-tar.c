@@ -588,13 +588,13 @@ GSF_CLASS (GsfInfileTar, gsf_infile_tar,
 
 /**
  * gsf_infile_tar_new:
- * @source: A base #GsfInput
+ * @source: (transfer none): A base #GsfInput.  The new infile adds a
+ *   reference to it.
  * @err: (out) (optional) (nullable): place to store a #GError if anything goes wrong
  *
  * Opens the root directory of a Tar file.
- * <note>This adds a reference to @source.</note>
  *
- * Returns: the new tar file handler
+ * Returns: (transfer full) (nullable): the new tar file handler
  **/
 GsfInfile *
 gsf_infile_tar_new (GsfInput *source, GError **err)

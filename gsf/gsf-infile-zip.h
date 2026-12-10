@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfInfileZip:
+ *
+ * Class representing the root directory of a Zip file.
+ */
 typedef struct _GsfInfileZip GsfInfileZip;
 
 #define GSF_INFILE_ZIP_TYPE        (gsf_infile_zip_get_type ())

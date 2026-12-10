@@ -35,9 +35,8 @@ typedef struct {
 
 /**
  * gsf_output_iochannel_new:
- * @channel: (transfer full): A #GIOChannel.  The new output takes
- *   ownership of the channel: it will be unref'd and shut down when the
- *   output is closed or finalized.
+ * @channel: (transfer full): A #GIOChannel.  It will be unref'd and shut
+ *   down when the output is closed or finalized.
  *
  * Returns: (transfer full) (nullable): a new file or %NULL.
  **/

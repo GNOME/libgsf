@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfOutfileStdio:
+ *
+ * Class representing a directory on the local file system being written.
+ */
 typedef struct _GsfOutfileStdio GsfOutfileStdio;
 
 #define GSF_OUTFILE_STDIO_TYPE	(gsf_outfile_stdio_get_type ())

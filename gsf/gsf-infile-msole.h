@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfInfileMSOle:
+ *
+ * Class representing the root directory of an MS OLE file.
+ */
 typedef struct _GsfInfileMSOle GsfInfileMSOle;
 
 #define GSF_INFILE_MSOLE_TYPE        (gsf_infile_msole_get_type ())

@@ -36,6 +36,16 @@ struct _GsfInput {
 	GsfInfile *container;
 };
 
+/**
+ * GsfInputClass:
+ * @Dup: duplicates the input, leaving the new one at the same offset.
+ * @Read: reads @num_bytes into @optional_buffer or an internal buffer.
+ * @Seek: moves the current position within the input.
+ * @OpenSibling: opens another input related to this one; unimplemented by
+ *   all backends.
+ *
+ * Class structure for #GsfInput.
+ */
 typedef struct {
 	GObjectClass g_object_class;
 

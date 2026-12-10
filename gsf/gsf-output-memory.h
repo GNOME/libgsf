@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_OUTPUT_MEMORY(o)	(G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_OUTPUT_MEMORY_TYPE, GsfOutputMemory))
 #define GSF_IS_OUTPUT_MEMORY(o)	(G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_OUTPUT_MEMORY_TYPE))
 
+/**
+ * GsfOutputMemory:
+ *
+ * Class representing an in-memory output stream.
+ */
 typedef struct _GsfOutputMemory GsfOutputMemory;
 
 GType gsf_output_memory_get_type      (void);

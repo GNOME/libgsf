@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_INPUT_MEMORY(o)	(G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_INPUT_MEMORY_TYPE, GsfInputMemory))
 #define GSF_IS_INPUT_MEMORY(o)	(G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_INPUT_MEMORY_TYPE))
 
+/**
+ * GsfInputMemory:
+ *
+ * Class representing an in-memory input stream.
+ */
 typedef struct _GsfInputMemory GsfInputMemory;
 
 GType gsf_input_memory_get_type      (void);

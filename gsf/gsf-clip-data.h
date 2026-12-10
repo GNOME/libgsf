@@ -39,8 +39,24 @@ typedef enum {
 #define GSF_IS_CLIP_DATA_CLASS(klass)	(G_TYPE_CHECK_CLASS_TYPE ((klass), GSF_TYPE_CLIP_DATA))
 #define GSF_CLIP_DATA_GET_CLASS(obj)	(G_TYPE_INSTANCE_GET_CLASS ((obj), GSF_TYPE_CLIP_DATA, GsfClipDataClass))
 
+/**
+ * GsfClipData:
+ *
+ * Class holding binary clipboard data along with its format.
+ */
 typedef struct _GsfClipData GsfClipData;
+/**
+ * GsfClipDataClass:
+ *
+ * Class structure for #GsfClipData.
+ */
 typedef struct _GsfClipDataClass GsfClipDataClass;
+
+/**
+ * GsfClipDataPrivate:
+ *
+ * Opaque private data for #GsfClipData.
+ */
 typedef struct _GsfClipDataPrivate GsfClipDataPrivate;
 
 struct _GsfClipData {

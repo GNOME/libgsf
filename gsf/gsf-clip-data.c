@@ -86,13 +86,13 @@ GSF_CLASS (GsfClipData, gsf_clip_data,
 /**
  * gsf_clip_data_new:
  * @format: Format for the data inside the @data_blob
- * @data_blob: Object which holds the binary contents for the #GsfClipData
+ * @data_blob: (transfer none): Object which holds the binary contents for
+ *   the #GsfClipData
  *
- * Creates a new #GsfClipData object.  This function acquires a reference to the
- * @data_blob, so you should unref the blob on your own if you no longer need it
- * directly.
+ * Creates a new #GsfClipData object.  The new object holds a reference to
+ * @data_blob.
  *
- * Return value: A newly-created #GsfClipData.
+ * Return value: (transfer full): A newly-created #GsfClipData.
  **/
 GsfClipData *
 gsf_clip_data_new (GsfClipFormat format, GsfBlob *data_blob)
@@ -138,9 +138,8 @@ gsf_clip_data_get_format (GsfClipData *clip_data)
  *
  * Queries the data blob that actually stores a #GsfClipData's binary data.
  *
- * Return value: (transfer full): A new reference to the #GsfBlob that stores this @clip_data's
- * binary data.  You must use g_object_unref() to dispose of that data blob when
- * you are done with it.
+ * Return value: (transfer full): The #GsfBlob that stores this @clip_data's
+ * binary data.
  **/
 GsfBlob *
 gsf_clip_data_get_data_blob (GsfClipData *clip_data)

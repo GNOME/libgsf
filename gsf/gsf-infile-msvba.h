@@ -27,6 +27,11 @@
 
 G_BEGIN_DECLS
 
+/**
+ * GsfInfileMSVBA:
+ *
+ * Class representing the streams of a VBA project.
+ */
 typedef struct _GsfInfileMSVBA GsfInfileMSVBA;
 
 #define GSF_INFILE_MSVBA_TYPE        (gsf_infile_msvba_get_type ())

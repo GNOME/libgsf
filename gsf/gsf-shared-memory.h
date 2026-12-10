@@ -30,6 +30,11 @@ G_BEGIN_DECLS
 #define GSF_SHARED_MEMORY(o)	(G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_SHARED_MEMORY_TYPE, GsfSharedMemory))
 #define GSF_IS_SHARED_MEMORY(o)	(G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_SHARED_MEMORY_TYPE))
 
+/**
+ * GsfSharedMemory:
+ *
+ * Class representing a reference-counted memory area.
+ */
 typedef struct _GsfSharedMemory GsfSharedMemory;
 struct _GsfSharedMemory {
 	GObject g_object;

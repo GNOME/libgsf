@@ -30,6 +30,11 @@ G_BEGIN_DECLS
 #define GSF_STRUCTURED_BLOB(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_STRUCTURED_BLOB_TYPE, GsfStructuredBlob))
 #define GSF_IS_STRUCTURED_BLOB(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_STRUCTURED_BLOB_TYPE))
 
+/**
+ * GsfStructuredBlob:
+ *
+ * Class representing a tree of binary blobs.
+ */
 typedef struct _GsfStructuredBlob	GsfStructuredBlob;
 
 /* inherits from GsfInfile */

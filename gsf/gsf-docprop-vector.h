@@ -30,6 +30,11 @@ G_BEGIN_DECLS
 #define GSF_DOCPROP_VECTOR(o)	 (G_TYPE_CHECK_INSTANCE_CAST((o), GSF_DOCPROP_VECTOR, GsfDocPropVector))
 #define IS_GSF_DOCPROP_VECTOR(o) (G_TYPE_CHECK_INSTANCE_TYPE((o), GSF_DOCPROP_VECTOR_TYPE))
 
+/**
+ * GsfDocPropVector:
+ *
+ * Class representing a vector of #GValue.
+ */
 typedef struct _GsfDocPropVector      GsfDocPropVector;
 GType gsf_docprop_vector_get_type	(void);
 /* void  gsf_docprop_vector_register_type	(GTypeModule *module); glib dynamic types are not thread safe */

@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_INPUT_HTTP(obj)	(G_TYPE_CHECK_INSTANCE_CAST((obj), GSF_INPUT_HTTP_TYPE, GsfInputHTTP))
 #define GSF_IS_INPUT_HTTP(obj)	(G_TYPE_CHECK_INSTANCE_TYPE((obj), GSF_INPUT_HTTP_TYPE))
 
+/**
+ * GsfInputHTTP:
+ *
+ * Class representing an input stream fetched over HTTP.
+ */
 typedef struct _GsfInputHTTP GsfInputHTTP;
 
 GType gsf_input_http_get_type (void);

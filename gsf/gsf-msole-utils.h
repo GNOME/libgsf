@@ -58,6 +58,12 @@ GIConv	    gsf_msole_iconv_open_codepage_for_export  (int codepage_to);
 
 GByteArray *gsf_msole_inflate (GsfInput *input, gsf_off_t offset);
 
+/**
+ * GsfMSOleSortingKey:
+ *
+ * An opaque key used when sorting MS OLE directory entries the way Windows
+ * does.
+ */
 typedef struct GsfMSOleSortingKey_ GsfMSOleSortingKey;
 GType gsf_msole_sorting_key_get_type (void);
 GsfMSOleSortingKey *gsf_msole_sorting_key_new (const char *name);

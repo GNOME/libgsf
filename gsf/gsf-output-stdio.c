@@ -437,6 +437,15 @@ GSF_CLASS (GsfOutputStdio, gsf_output_stdio,
 	   gsf_output_stdio_class_init, gsf_output_stdio_init,
 	   GSF_OUTPUT_TYPE)
 
+/**
+ * gsf_output_stdio_new_valist:
+ * @filename: name of file to create or replace.
+ * @err: (out) (optional) (nullable): place to store a #GError if anything goes wrong
+ * @first_property_name: %NULL terminated list of properties
+ * @var_args: the arguments for @first_property_name
+ *
+ * Returns: (transfer full) (nullable): a new file or %NULL.
+ **/
 GsfOutput *
 gsf_output_stdio_new_valist (char const *filename, GError **err,
 			     char const *first_property_name,
@@ -609,15 +618,15 @@ gsf_output_stdio_new (char const *filename, GError **err)
 /**
  * gsf_output_stdio_new_FILE: (skip)
  * @filename: The filename corresponding to @file.
- * @file: (transfer full): an existing stdio <type>FILE</type> *
+ * @file: an existing stdio <type>FILE</type> *
  * @keep_open: Should @file be closed when the wrapper is closed
  *
  * Assumes ownership of @file.  If @keep_open is true, ownership reverts
  * to caller when the GsfOutput is closed.
  *
- * Returns: a new GsfOutput wrapper for @file.  Warning: the result will be
- * seekable only if @file is seekable.  If it is seekable, the resulting
- * GsfOutput object will seek relative to @file's beginning, not its
+ * Returns: (transfer full): a new GsfOutput wrapper for @file.  Warning: the
+ * result will be seekable only if @file is seekable.  If it is seekable, the
+ * resulting GsfOutput object will seek relative to @file's beginning, not its
  * current location at the time the GsfOutput object is created.
  **/
 GsfOutput *

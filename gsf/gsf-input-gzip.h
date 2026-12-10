@@ -31,6 +31,11 @@ G_BEGIN_DECLS
 #define GSF_INPUT_GZIP(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_INPUT_GZIP_TYPE, GsfInputGZip))
 #define GSF_IS_INPUT_GZIP(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_INPUT_GZIP_TYPE))
 
+/**
+ * GsfInputGZip:
+ *
+ * Class representing a gzip compressed input stream.
+ */
 typedef struct _GsfInputGZip GsfInputGZip;
 
 GType gsf_input_gzip_get_type      (void);

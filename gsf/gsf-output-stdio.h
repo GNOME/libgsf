@@ -32,6 +32,11 @@ G_BEGIN_DECLS
 #define GSF_OUTPUT_STDIO(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GSF_OUTPUT_STDIO_TYPE, GsfOutputStdio))
 #define GSF_IS_OUTPUT_STDIO(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GSF_OUTPUT_STDIO_TYPE))
 
+/**
+ * GsfOutputStdio:
+ *
+ * Class representing an output stream backed by a stdio FILE.
+ */
 typedef struct _GsfOutputStdio GsfOutputStdio;
 
 GType gsf_output_stdio_get_type	     (void);
