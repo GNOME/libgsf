@@ -60,6 +60,7 @@ test-regress-stdio-fdopen
 test-regress-structured-blob
 test-regress-tar
 test-regress-tar-badhdr
+test-regress-tar-deep
 test-regress-textline
 test-regress-timestamp
 test-regress-xmlin-unknown

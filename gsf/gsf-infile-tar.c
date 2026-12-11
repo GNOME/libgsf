@@ -83,6 +83,13 @@ typedef struct {
 #define BLOCK_SIZE 512
 #define MAGIC_LONGNAME "././@LongLink"
 
+/*
+ * Directories are nested objects which get disposed recursively, and users
+ * of the library typically recurse over them too.  Limit the depth so a
+ * crafted archive cannot exhaust the stack.
+ */
+#define MAX_DIR_DEPTH 4000
+
 struct _GsfInfileTar {
 	GsfInfile parent;
 
@@ -156,6 +163,8 @@ static GsfInfileTar *
 tar_directory_for_file (GsfInfileTar *dir, const char *name, gboolean last)
 {
 	const char *s = name;
+	GsfInfileTar *root = dir;
+	unsigned depth = 0;
 
 	while (1) {
 		const char *s0 = s;
@@ -180,7 +189,16 @@ tar_directory_for_file (GsfInfileTar *dir, const char *name, gboolean last)
 			s++;
 
 		if (strcmp (dirname, ".") != 0) {
-			GsfInput *subdir =
+			GsfInput *subdir;
+
+			if (++depth > MAX_DIR_DEPTH) {
+				root->err = g_error_new (gsf_input_error_id (), 0,
+							 _("Directories nested too deeply"));
+				g_free (dirname);
+				return NULL;
+			}
+
+			subdir =
 				gsf_infile_child_by_name (GSF_INFILE (dir),
 							  dirname);
 			if (subdir) {
@@ -264,6 +282,10 @@ tar_init_info (GsfInfileTar *tar)
 			const char *n = name, *s;
 			TarChild c;
 
+			dir = tar_directory_for_file (tar, name, FALSE);
+			if (!dir)
+				break;
+
 			/* This is deliberately slash-only.  */
 			while ((s = strchr (n, '/')))
 				n = s + 1;
@@ -274,7 +296,6 @@ tar_init_info (GsfInfileTar *tar)
 			c.offset = offset;
 			c.length = length;
 			c.dir = NULL;
-			dir = tar_directory_for_file (tar, name, FALSE);
 			g_array_append_val (dir->children, c);
 			break;
 		}
@@ -454,14 +475,11 @@ gsf_infile_tar_finalize (GObject *obj)
 	parent_class->finalize (obj);
 }
 
+/* Empty @tar, moving its references to subdirectories onto @dirs.  */
 static void
-gsf_infile_tar_dispose (GObject *obj)
+tar_release_children (GsfInfileTar *tar, GPtrArray *dirs)
 {
-	GsfInfileTar *tar = GSF_INFILE_TAR (obj);
 	unsigned ui;
-
-	gsf_infile_tar_set_source (tar, NULL);
-	g_clear_error (&tar->err);
 
 	for (ui = 0; ui < tar->children->len; ui++) {
 		TarChild *c = &g_array_index (tar->children, TarChild, ui);
@@ -469,9 +487,34 @@ gsf_infile_tar_dispose (GObject *obj)
 		if (c->modtime)
 			g_date_time_unref (c->modtime);
 		if (c->dir)
-			g_object_unref (c->dir);
+			g_ptr_array_add (dirs, c->dir);
 	}
 	g_array_set_size (tar->children, 0);
+}
+
+static void
+gsf_infile_tar_dispose (GObject *obj)
+{
+	GsfInfileTar *tar = GSF_INFILE_TAR (obj);
+	GPtrArray *dirs = g_ptr_array_new ();
+
+	gsf_infile_tar_set_source (tar, NULL);
+	g_clear_error (&tar->err);
+
+	/*
+	 * Release the subtree iteratively: unreffing a directory which still
+	 * has subdirectories would recurse once per level.
+	 */
+	tar_release_children (tar, dirs);
+	while (dirs->len > 0) {
+		GsfInfileTar *dir = g_ptr_array_remove_index (dirs, dirs->len - 1);
+
+		/* A directory someone else still holds must stay intact.  */
+		if (g_atomic_int_get (&G_OBJECT (dir)->ref_count) == 1)
+			tar_release_children (dir, dirs);
+		g_object_unref (dir);
+	}
+	g_ptr_array_free (dirs, TRUE);
 
 	parent_class->dispose (obj);
 }
