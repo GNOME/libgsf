@@ -45,7 +45,7 @@ TESTS = $(TSCRIPTS) test-xml-fixes			\
 	test-regress-gio test-regress-gzip-setup \
 	test-regress-structured-blob test-regress-msole-oom	\
 	test-regress-stdio-fdopen test-regress-tar-badhdr		\
-	test-regress-tar-deep test-regress-csv
+	test-regress-deep-dirs test-regress-csv
 
 SUPPS = common.supp
 
@@ -80,6 +80,6 @@ check_PROGRAMS = test-msole1 test-msole2 test-cp-msole test-msvba	\
 		 test-regress-gzip-setup 				\
 		 test-regress-structured-blob test-regress-msole-oom	\
 		 test-regress-stdio-fdopen test-regress-tar-badhdr	\
-		 test-regress-tar-deep test-regress-csv
+		 test-regress-deep-dirs test-regress-csv
 
 EXTRA_DIST = LibGsfTest.pm $(SUPPS) $(TSCRIPTS)

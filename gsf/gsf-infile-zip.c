@@ -33,6 +33,12 @@
 #undef G_LOG_DOMAIN
 #define G_LOG_DOMAIN "libgsf:zip"
 
+/*
+ * Limit the nesting of directories so that crafted archives cannot make
+ * users of the library recurse until the stack overflows.
+ */
+#define MAX_DIR_DEPTH 4000
+
 enum {
 	PROP_0,
 	PROP_SOURCE,
@@ -121,15 +127,26 @@ vdir_child_by_index (GsfZipVDir *vdir, int target)
 		: NULL;
 }
 
-static void
+/* Returns TRUE if the name is nested too deeply.  */
+static gboolean
 vdir_insert (GsfZipVDir *vdir, char const * name, GsfZipDirent *dirent)
 {
-	char const *p;
-	char *dirname;
-	GsfZipVDir *child;
+	unsigned depth = 0;
 
-	p = strchr (name, ZIP_NAME_SEPARATOR);
-	if (p) {	/* A directory */
+	while (1) {
+		char const *p = strchr (name, ZIP_NAME_SEPARATOR);
+		char *dirname;
+		GsfZipVDir *child;
+
+		if (!p) {	/* A simple file name */
+			child = gsf_zip_vdir_new (name, FALSE, dirent);
+			gsf_zip_vdir_add_child (vdir, child);
+			return FALSE;
+		}
+
+		/* A directory */
+		if (++depth > MAX_DIR_DEPTH)
+			return TRUE;
 		dirname = g_strndup (name, (gsize) (p - name));
 		child = vdir_child_by_name (vdir, dirname);
 		if (!child) {
@@ -137,13 +154,11 @@ vdir_insert (GsfZipVDir *vdir, char const * name, GsfZipDirent *dirent)
 			gsf_zip_vdir_add_child (vdir, child);
 		}
 		g_free (dirname);
-		if (*(p+1) != '\0') {
-			name = p+1;
-			vdir_insert (child, name, dirent);
-		}
-	} else { /* A simple file name */
-		child = gsf_zip_vdir_new (name, FALSE, dirent);
-		gsf_zip_vdir_add_child (vdir, child);
+
+		if (*(p+1) == '\0')
+			return FALSE;
+		name = p + 1;
+		vdir = child;
 	}
 }
 
@@ -477,7 +492,8 @@ bad:
 	return TRUE;
 }
 
-static void
+/* Returns TRUE on error setting zip->err.  */
+static gboolean
 zip_build_vdirs (GsfInfileZip *zip)
 {
 	unsigned ui;
@@ -486,8 +502,13 @@ zip_build_vdirs (GsfInfileZip *zip)
 	info->vdir = gsf_zip_vdir_new ("", TRUE, NULL);
 	for (ui = 0; ui < info->dirents->len; ui++) {
 		GsfZipDirent *dirent = g_ptr_array_index (info->dirents, ui);
-		vdir_insert (info->vdir, dirent->name, dirent);
+		if (vdir_insert (info->vdir, dirent->name, dirent)) {
+			zip->err = g_error_new (gsf_input_error_id (), 0,
+						_("Directories nested too deeply"));
+			return TRUE;
+		}
 	}
+	return FALSE;
 }
 
 /**
@@ -507,9 +528,7 @@ zip_init_info (GsfInfileZip *zip)
 	ret = zip_read_dirents (zip);
 	if (ret != FALSE)
 		return ret;
-	zip_build_vdirs (zip);
-
-	return FALSE;
+	return zip_build_vdirs (zip);
 }
 
 /* returns TRUE on error */

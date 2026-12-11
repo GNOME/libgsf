@@ -3,6 +3,7 @@
  * gsf-zip-utils.c: tools for zip archive output.
  *
  * Copyright (C) 2002-2006 Jon K Hellan (hellan@acm.org)
+ * Copyright 2026 Morten Welinder
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of version 2.1 of the GNU Lesser General Public
@@ -35,7 +36,7 @@
  **/
 
 /* Doesn't do much, but include for symmetry */
-GsfZipDirent*
+GsfZipDirent *
 gsf_zip_dirent_new (void)
 {
 	return g_new0 (GsfZipDirent, 1);
@@ -122,40 +123,70 @@ gsf_vdir_free (GsfZipVDir *vdir, gboolean free_dirent)
 void
 gsf_zip_vdir_free (GsfZipVDir *vdir, gboolean free_dirent)
 {
-	unsigned ui;
+	GPtrArray *todo;
 
 	if (!vdir)
 		return;
 
-	for (ui = 0; ui < vdir->children->len; ui++) {
-		GsfZipVDir *c = g_ptr_array_index (vdir->children, ui);
-		gsf_zip_vdir_free (c, free_dirent);
-	}
-	g_ptr_array_free (vdir->children, TRUE);
+	/* Use a work list; recursion could overflow the stack on deep trees. */
+	todo = g_ptr_array_new ();
+	g_ptr_array_add (todo, vdir);
+	while (todo->len > 0) {
+		GsfZipVDir *v = g_ptr_array_remove_index (todo, todo->len - 1);
+		unsigned ui;
 
-	g_free (vdir->name);
-	if (free_dirent && vdir->dirent)
-		gsf_zip_dirent_free (vdir->dirent);
-	g_free (vdir);
+		for (ui = 0; ui < v->children->len; ui++) {
+			GsfZipVDir *c = g_ptr_array_index (v->children, ui);
+			if (c)	/* Tolerated, as it always has been */
+				g_ptr_array_add (todo, c);
+		}
+		g_ptr_array_free (v->children, TRUE);
+
+		g_free (v->name);
+		if (free_dirent && v->dirent)
+			gsf_zip_dirent_free (v->dirent);
+		g_free (v);
+	}
+	g_ptr_array_free (todo, TRUE);
+}
+
+static GsfZipVDir *
+vdir_copy_node (GsfZipVDir const *vdir)
+{
+	return gsf_zip_vdir_new (vdir->name, vdir->is_directory,
+				 vdir->dirent
+				 ? gsf_zip_dirent_copy (vdir->dirent)
+				 : NULL);
 }
 
 static GsfZipVDir *
 gsf_zip_vdir_copy (GsfZipVDir *vdir)
 {
-	GsfZipVDir *res = g_new0 (GsfZipVDir, 1);
-	unsigned ui;
-
 	/* it is not possible to add a ref_count without breaking the API,
 	 * so we need to really copy everything */
-	if (vdir->name)
-		res->name = g_strdup (vdir->name);
-	res->is_directory = vdir->is_directory;
-	if (vdir->dirent)
-		res->dirent = gsf_zip_dirent_copy (vdir->dirent);
-	for (ui = 0; ui < vdir->children->len; ui++) {
-		GsfZipVDir *c = g_ptr_array_index (vdir->children, ui);
-		gsf_zip_vdir_add_child (res, gsf_zip_vdir_copy (c));
+	GsfZipVDir *res = vdir_copy_node (vdir);
+	GPtrArray *from = g_ptr_array_new ();
+	GPtrArray *to = g_ptr_array_new ();
+
+	/* Use work lists; recursion could overflow the stack on deep trees. */
+	g_ptr_array_add (from, vdir);
+	g_ptr_array_add (to, res);
+	while (from->len > 0) {
+		GsfZipVDir *src = g_ptr_array_remove_index (from, from->len - 1);
+		GsfZipVDir *dst = g_ptr_array_remove_index (to, to->len - 1);
+		unsigned ui;
+
+		for (ui = 0; ui < src->children->len; ui++) {
+			GsfZipVDir *c = g_ptr_array_index (src->children, ui);
+			GsfZipVDir *cc = vdir_copy_node (c);
+			gsf_zip_vdir_add_child (dst, cc);
+			g_ptr_array_add (from, c);
+			g_ptr_array_add (to, cc);
+		}
 	}
+
+	g_ptr_array_free (from, TRUE);
+	g_ptr_array_free (to, TRUE);
 	return res;
 }
 
